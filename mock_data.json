@@ -1,0 +1,376 @@
+{
+    "page": 1,
+    "results": [
+        {
+            "files": [
+                {
+                    "file_title": "boundary_study_area.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49700499"
+                },
+                {
+                    "file_title": "cb_study_area.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49700502"
+                },
+                {
+                    "file_title": "job_cb_study_area.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49700514"
+                },
+                {
+                    "file_title": "pois_study_area.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49700517"
+                },
+                {
+                    "file_title": "stations_study_area.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49700529"
+                }
+            ],
+            "item_title": "Generalized Additive Spatial Smoothing (GASS): A Multiscale Regression Framework for Modeling Neighborhood Effects Across Spatial Supports"
+        },
+        {
+            "files": [
+                {
+                    "file_title": "dmv_fast_food_points.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/60856486"
+                },
+                {
+                    "file_title": "dmvbg_clip.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/60856492"
+                },
+                {
+                    "file_title": "fastfood_clip.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/60856495"
+                },
+                {
+                    "file_title": "dmv_fast_food.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/60856525"
+                },
+                {
+                    "file_title": "diabetes dmv geojson.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/60856603"
+                },
+                {
+                    "file_title": "bgs_clipped_to_tracts.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/60856819"
+                }
+            ],
+            "item_title": "Generalized local additive spatial smoothing (GLASS): A new approach to mitigating the modifiable areal unit problem in local regression modeling"
+        },
+        {
+            "files": [
+                {
+                    "file_title": "RoadSegments_Athens.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268167"
+                },
+                {
+                    "file_title": "RoadSegments_Amsterdam.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268170"
+                },
+                {
+                    "file_title": "RoadSegments_Boston.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268173"
+                },
+                {
+                    "file_title": "RoadSegments_Edinburgh.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268176"
+                },
+                {
+                    "file_title": "RoadSegments_Paris.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268179"
+                },
+                {
+                    "file_title": "RoadSegments_SanFrancisco.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268182"
+                },
+                {
+                    "file_title": "RoadSegments_Manchester.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268185"
+                },
+                {
+                    "file_title": "RoadSegments_Zurich.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268188"
+                },
+                {
+                    "file_title": "RoadSegments_Madrid.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268191"
+                },
+                {
+                    "file_title": "RoadSegments_Nanjing.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268194"
+                },
+                {
+                    "file_title": "RoadSegments_Vancouver.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268197"
+                },
+                {
+                    "file_title": "RoadSegments_Kyoto.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268200"
+                },
+                {
+                    "file_title": "RoadSegments_Ningbo.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268203"
+                },
+                {
+                    "file_title": "RoadSegments_Vienna.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268206"
+                },
+                {
+                    "file_title": "RoadSegments_Shenzhen.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268209"
+                },
+                {
+                    "file_title": "RoadSegments_Osaka.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268212"
+                },
+                {
+                    "file_title": "RoadSegments_Singapore.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268215"
+                },
+                {
+                    "file_title": "RoadSegments_Antalya.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268218"
+                },
+                {
+                    "file_title": "RoadSegments_Rio_de_Jeneiro.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268221"
+                },
+                {
+                    "file_title": "RoadSegments_Wuhan.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268224"
+                },
+                {
+                    "file_title": "RoadSegments_Berlin.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268227"
+                },
+                {
+                    "file_title": "RoadSegments_Chicago.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268230"
+                },
+                {
+                    "file_title": "RoadSegments_Johannesburg.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268233"
+                },
+                {
+                    "file_title": "RoadSegments_NewYork.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268236"
+                },
+                {
+                    "file_title": "RoadSegments_Toronto.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268239"
+                },
+                {
+                    "file_title": "RoadSegments_Seoul.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268242"
+                },
+                {
+                    "file_title": "RoadSegments_Cairo.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268245"
+                },
+                {
+                    "file_title": "RoadSegments_LosAngeles.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268248"
+                },
+                {
+                    "file_title": "RoadSegments_Shanghai.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268251"
+                },
+                {
+                    "file_title": "RoadSegments_Beijing.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268254"
+                },
+                {
+                    "file_title": "RoadSegments_London.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268257"
+                },
+                {
+                    "file_title": "RoadSegments_Moscow.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268260"
+                },
+                {
+                    "file_title": "RoadSegments_Sydney.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268263"
+                },
+                {
+                    "file_title": "RoadSegments_Melbourne.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268266"
+                },
+                {
+                    "file_title": "RoadSegments_Tokyo.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49268269"
+                },
+                {
+                    "file_title": "Junctions_Amsterdam.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283464"
+                },
+                {
+                    "file_title": "Junctions_Athens.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283467"
+                },
+                {
+                    "file_title": "Junctions_Boston.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283470"
+                },
+                {
+                    "file_title": "Junctions_Edinburgh.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283473"
+                },
+                {
+                    "file_title": "Junctions_Paris.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283476"
+                },
+                {
+                    "file_title": "Junctions_SanFrancisco.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283479"
+                },
+                {
+                    "file_title": "Junctions_Madrid.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283482"
+                },
+                {
+                    "file_title": "Junctions_Manchester.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283485"
+                },
+                {
+                    "file_title": "Junctions_Nanjing.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283488"
+                },
+                {
+                    "file_title": "Junctions_Zurich.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283491"
+                },
+                {
+                    "file_title": "Junctions_Antalya.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283494"
+                },
+                {
+                    "file_title": "Junctions_Ningbo.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283497"
+                },
+                {
+                    "file_title": "Junctions_Kyoto.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283500"
+                },
+                {
+                    "file_title": "Junctions_Berlin.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283503"
+                },
+                {
+                    "file_title": "Junctions_Vancouver.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283506"
+                },
+                {
+                    "file_title": "Junctions_Osaka.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283509"
+                },
+                {
+                    "file_title": "Junctions_Chicago.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283512"
+                },
+                {
+                    "file_title": "Junctions_Vienna.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283515"
+                },
+                {
+                    "file_title": "Junctions_Shenzhen.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283518"
+                },
+                {
+                    "file_title": "Junctions_Johannesburg.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283521"
+                },
+                {
+                    "file_title": "Junctions_Cairo.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283524"
+                },
+                {
+                    "file_title": "Junctions_Beijing.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283527"
+                },
+                {
+                    "file_title": "Junctions_Rio_de_Jeneiro.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283530"
+                },
+                {
+                    "file_title": "Junctions_NewYork.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283533"
+                },
+                {
+                    "file_title": "Junctions_Singapore.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283536"
+                },
+                {
+                    "file_title": "Junctions_Wuhan.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283539"
+                },
+                {
+                    "file_title": "Junctions_LosAngeles.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283542"
+                },
+                {
+                    "file_title": "Junctions_Seoul.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283545"
+                },
+                {
+                    "file_title": "Junctions_Shanghai.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283548"
+                },
+                {
+                    "file_title": "Junctions_London.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283551"
+                },
+                {
+                    "file_title": "Junctions_Moscow.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283554"
+                },
+                {
+                    "file_title": "Junctions_Toronto.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283557"
+                },
+                {
+                    "file_title": "Junctions_Melbourne.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283560"
+                },
+                {
+                    "file_title": "Junctions_Sydney.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283563"
+                },
+                {
+                    "file_title": "Junctions_Tokyo.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/49283566"
+                }
+            ],
+            "item_title": "<b>Urban Road Networks in Spatial Representation: Spatial Geometric Dataset</b>"
+        },
+        {
+            "files": [
+                {
+                    "file_title": "districts.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/56171252"
+                },
+                {
+                    "file_title": "grants_leases.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/56171258"
+                }
+            ],
+            "item_title": "Parramatta Historical Spatial Data Infrastructure v1"
+        },
+        {
+            "files": [
+                {
+                    "file_title": "parcelCentral.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/51072164"
+                },
+                {
+                    "file_title": "parcels.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/51072182"
+                },
+                {
+                    "file_title": "parcelGeo.geojson",
+                    "file_url": "https://figshare.com/ndownloader/files/51072188"
+                }
+            ],
+            "item_title": "<b>S</b><b>POK: Tokenizing Geographic Space for Enhanced Spatial Reasoning in GeoAI</b>"
+        }
+    ],
+    "size": 5,
+    "total": 11
+}

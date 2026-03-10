@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GeoJSON Viewer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; display: flex; height: 100vh; }
+
+    #sidebar {
+      width: 340px;
+      min-width: 340px;
+      display: flex;
+      flex-direction: column;
+      background: #1a1a2e;
+      color: #eee;
+      padding: 16px;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    #sidebar h2 { font-size: 1rem; color: #a0c4ff; }
+
+    #search-box { display: flex; gap: 8px; }
+
+    #search-box input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      background: #2a2a4a;
+      color: #fff;
+    }
+
+    #search-box button {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: none;
+      background: #4361ee;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    #search-box button:hover { background: #3a56d4; }
+
+    #status { font-size: 0.75rem; color: #888; }
+
+    #results { display: flex; flex-direction: column; gap: 6px; }
+
+    /* Tree: article node */
+    .article { background: #2a2a4a; border-radius: 8px; overflow: hidden; }
+
+    .article-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .article-header:hover { background: #33335a; }
+
+    .article-toggle {
+      font-size: 0.65rem;
+      color: #888;
+      transition: transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .article-toggle.open { transform: rotate(90deg); }
+
+    .article-label {
+      font-size: 0.8rem;
+      color: #a0c4ff;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Tree: file list */
+    .file-list {
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px 10px 8px 28px;
+    }
+
+    .file-list.open { display: flex; }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .file-row:hover { background: #3a3a6a; }
+
+    .file-row input[type="checkbox"] {
+      accent-color: #4361ee;
+      flex-shrink: 0;
+      cursor: pointer;
+      width: 14px;
+      height: 14px;
+    }
+
+    .file-name {
+      font-size: 0.75rem;
+      color: #ccc;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-row.loading .file-name { color: #888; font-style: italic; }
+
+    #map { flex: 1; }
+  </style>
+</head>
+<body>
+
+<div id="sidebar">
+  <h2>GeoJSON Viewer</h2>
+  <div id="search-box">
+    <input id="query" type="text" placeholder="Search datasets..." />
+    <button onclick="search()">Go</button>
+  </div>
+  <div id="status">Enter a query to search datasets.</div>
+  <div id="results"></div>
+
+  <hr style="border-color:#2a2a4a" />
+  <h2>Local Files</h2>
+  <div id="local-files"><span style="font-size:0.75rem;color:#888">Loading...</span></div>
+</div>
+
+<div id="map"></div>
+
+<script>
+  const API = "http://localhost:5000";
+
+  const COLORS = [
+    "#4361ee", "#e63946", "#2a9d8f", "#f4a261",
+    "#9b5de5", "#00b4d8", "#f77f00", "#06d6a0",
+  ];
+
+  const map = new maplibregl.Map({
+    container: "map",
+    style: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
+    center: [114.17, 22.32],
+    zoom: 10,
+  });
+
+  map.addControl(new maplibregl.NavigationControl());
+
+  // layerId -> color
+  const loadedLayers = {};
+  let colorIndex = 0;
+
+  function nextColor() {
+    return COLORS[colorIndex++ % COLORS.length];
+  }
+
+  async function search() {
+    const q = document.getElementById("query").value.trim();
+    const status = document.getElementById("status");
+    const results = document.getElementById("results");
+
+    status.textContent = "Searching...";
+    results.innerHTML = "";
+
+    try {
+      const res = await fetch(`${API}/search`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ q }),
+      });
+      const data = await res.json();
+
+      if (!data.results.length) {
+        status.textContent = "No results found.";
+        return;
+      }
+
+      status.textContent = `${data.total} result(s) — page ${data.page}`;
+
+      data.results.forEach((article, ai) => {
+        const articleEl = document.createElement("div");
+        articleEl.className = "article";
+
+        const header = document.createElement("div");
+        header.className = "article-header";
+
+        const toggle = document.createElement("span");
+        toggle.className = "article-toggle open";
+        toggle.textContent = "▶";
+
+        const label = document.createElement("span");
+        label.className = "article-label";
+        label.textContent = article.item_title;
+        label.title = article.item_title;
+
+        header.appendChild(toggle);
+        header.appendChild(label);
+
+        const fileList = document.createElement("div");
+        fileList.className = "file-list open";
+
+        article.files.forEach((file, fi) => {
+          const fileId = file.file_url.split("/").pop();
+          const layerId = `layer-${fileId}`;
+
+          const row = document.createElement("div");
+          row.className = "file-row";
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.id = layerId;
+
+          const name = document.createElement("label");
+          name.className = "file-name";
+          name.htmlFor = layerId;
+          name.textContent = file.file_title || file.file_url;
+          name.title = file.file_url;
+
+          checkbox.addEventListener("change", async () => {
+            if (checkbox.checked) {
+              row.classList.add("loading");
+              name.textContent = "Downloading... (may take a few seconds)";
+              try {
+                const fileId = file.file_url.split("/").pop();
+                const dlRes = await fetch(`${API}/download/${fileId}`, { method: "POST" });
+                if (!dlRes.ok) throw new Error(`Download failed: ${dlRes.status}`);
+                const { filename } = await dlRes.json();
+                name.textContent = "Loading...";
+                await addLayer(layerId, `${API}/local/${encodeURIComponent(filename)}`);
+              } catch (e) {
+                alert(e.message);
+                checkbox.checked = false;
+              } finally {
+                row.classList.remove("loading");
+                name.textContent = file.file_title || file.file_url;
+              }
+            } else {
+              removeLayer(layerId);
+            }
+          });
+
+          row.appendChild(checkbox);
+          row.appendChild(name);
+          fileList.appendChild(row);
+        });
+
+        header.addEventListener("click", () => {
+          const open = fileList.classList.toggle("open");
+          toggle.classList.toggle("open", open);
+        });
+
+        articleEl.appendChild(header);
+        articleEl.appendChild(fileList);
+        results.appendChild(articleEl);
+      });
+
+    } catch (e) {
+      status.textContent = "Error: " + e.message;
+    }
+  }
+
+
+  function removeLayer(layerId) {
+    [`${layerId}-fill`, `${layerId}-line`, `${layerId}-point`].forEach(id => {
+      if (map.getLayer(id)) map.removeLayer(id);
+    });
+    if (map.getSource(layerId)) map.removeSource(layerId);
+    delete loadedLayers[layerId];
+  }
+
+  function fitAll() {
+    const bounds = new maplibregl.LngLatBounds();
+    Object.keys(loadedLayers).forEach(layerId => {
+      const src = map.getSource(layerId);
+      if (!src) return;
+      const data = src._data;
+      const features = data.features || (data.type === "Feature" ? [data] : []);
+      features.forEach(f => addCoordsToBounds(f.geometry, bounds));
+    });
+    if (!bounds.isEmpty()) map.fitBounds(bounds, { padding: 40 });
+  }
+
+  function addCoordsToBounds(geometry, bounds) {
+    if (!geometry) return;
+    const flat = (coords) => {
+      if (typeof coords[0] === "number") bounds.extend(coords);
+      else coords.forEach(flat);
+    };
+    flat(geometry.coordinates || []);
+  }
+
+  document.getElementById("query").addEventListener("keydown", e => {
+    if (e.key === "Enter") search();
+  });
+
+  async function loadLocalFiles() {
+    const container = document.getElementById("local-files");
+    try {
+      const res = await fetch(`${API}/local-files`);
+      const data = await res.json();
+
+      if (!data.files.length) {
+        container.innerHTML = '<span style="font-size:0.75rem;color:#888">No .geojson files in ~/Downloads</span>';
+        return;
+      }
+
+      container.innerHTML = "";
+      data.files.forEach(filename => {
+        const layerId = `local-${filename}`;
+        const row = document.createElement("div");
+        row.className = "file-row";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = layerId;
+
+        const label = document.createElement("label");
+        label.className = "file-name";
+        label.htmlFor = layerId;
+        label.textContent = filename;
+        label.title = filename;
+
+        checkbox.addEventListener("change", () => {
+          if (checkbox.checked) {
+            row.classList.add("loading");
+            label.textContent = "Loading...";
+            addLayer(layerId, `${API}/local/${filename}`).then(() => {
+              row.classList.remove("loading");
+              label.textContent = filename;
+            });
+          } else {
+            removeLayer(layerId);
+          }
+        });
+
+        row.appendChild(checkbox);
+        row.appendChild(label);
+        container.appendChild(row);
+      });
+    } catch (e) {
+      container.innerHTML = `<span style="font-size:0.75rem;color:#e63946">${e.message}</span>`;
+    }
+  }
+
+  // addLayer now accepts a full URL directly
+  async function addLayer(layerId, fileUrl) {
+    const color = nextColor();
+    try {
+      const res = await fetch(fileUrl);
+      const text = await res.text();
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 200)}`);
+      let geojson;
+      try { geojson = JSON.parse(text); }
+      catch (e) { throw new Error(`Invalid JSON: ${text.slice(0, 200)}`); }
+
+      map.addSource(layerId, { type: "geojson", data: geojson });
+
+      map.addLayer({
+        id: `${layerId}-fill`,
+        type: "fill",
+        source: layerId,
+        filter: ["==", ["geometry-type"], "Polygon"],
+        paint: { "fill-color": color, "fill-opacity": 0.35 },
+      });
+
+      map.addLayer({
+        id: `${layerId}-line`,
+        type: "line",
+        source: layerId,
+        filter: ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString", "Polygon", "MultiPolygon"]]],
+        paint: { "line-color": color, "line-width": 2 },
+      });
+
+      map.addLayer({
+        id: `${layerId}-point`,
+        type: "circle",
+        source: layerId,
+        filter: ["in", ["geometry-type"], ["literal", ["Point", "MultiPoint"]]],
+        paint: { "circle-radius": 5, "circle-color": color, "circle-stroke-width": 1, "circle-stroke-color": "#fff" },
+      });
+
+      loadedLayers[layerId] = color;
+      fitAll();
+    } catch (e) {
+      alert("Failed to load: " + e.message);
+    }
+  }
+
+  map.on("load", loadLocalFiles);
+</script>
+</body>
+</html>
